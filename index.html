@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZEEAS DESIGN | Championship Apparel & Jersey Studio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <header class="navbar">
+        <div class="brand">
+            <img src="images/designlogo.webp" alt="Zeeas Design Logo" class="brand-logo">
+            <div class="logo-text">ZEEAS<span>DESIGN</span></div>
+        </div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="#beranda">Beranda</a></li>
+                <li><a href="#studio">Custom Studio</a></li>
+                <li><a href="#katalog">Katalog Desain</a></li>
+                <li><a href="#alur">Alur Kerja</a></li>
+            </ul>
+        </nav>
+        <div class="nav-actions">
+            <button id="cart-btn" class="cart-btn">
+                📋 Brief Pesanan (<span id="cart-count">0</span>)
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="beranda" class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="hero-badge">⚡ CHAMPIONSHIP APPAREL DESIGN STUDIO</div>
+            <h1>Desain Seragam & Jersey <span class="highlight">Siap Juara</span> untuk Kontingenmu</h1>
+            <p>Spesialis desain baju event, kaos tim, dan jaket kontingen kejuaraan. Presisi penempatan emblem, tipografi punggung tegas, dan file master siap sublimasi/sablon.</p>
+            <div class="hero-cta">
+                <a href="#studio" class="btn-lime">Coba Simulasi Desain</a>
+                <a href="#katalog" class="btn-glass">Lihat Katalog</a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-item"><strong>100%</strong><span>File Vektor & 300 DPI</span></div>
+                <div class="stat-item"><strong>24-48 Jam</strong><span>Draft Mockup Pertama</span></div>
+                <div class="stat-item"><strong>Custom</strong><span>Identitas Tim & Daerah</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Mockup Customizer Studio -->
+    <section id="studio" class="studio-section">
+        <div class="section-header">
+            <span class="sub-tag">INTERACTIVE PREVIEW</span>
+            <h2>Simulasi Konsep Seragam Kejuaraan</h2>
+            <p>Coba kombinasi warna dasar, aksen kerah/lengan, dan tulisan punggung kontingen sebelum memesan jasa desain.</p>
+        </div>
+
+        <div class="studio-grid">
+            <!-- Canvas Preview -->
+            <div class="preview-stage">
+                <div class="stage-label" id="stage-label">JERSEY KEJUARAAN — SIMULASI KONSEP</div>
+                <div class="apparel-canvas" id="apparel-canvas">
+                    <svg id="mockup-svg" viewBox="0 0 320 340" class="mockup-svg">
+                        <!-- Badan & Lengan Utama (berubah otomatis sesuai pilihan) -->
+                        <path id="svg-body" d="M85,45 L125,30 Q160,48 195,30 L235,45 L285,95 L255,130 L225,105 L225,305 L95,305 L95,105 L65,130 L35,95 Z" fill="#162447" stroke="#0f172a" stroke-width="3"/>
+                        
+                        <!-- Kerah / Collar -->
+                        <path id="svg-collar" d="M125,30 Q160,55 195,30 L188,42 Q160,64 132,42 Z" fill="#a3e635"/>
+                        
+                        <!-- List / Rib Lengan Kiri & Kanan -->
+                        <polygon id="svg-sleeve-l" points="42,88 72,122 65,130 35,95" fill="#a3e635"/>
+                        <polygon id="svg-sleeve-r" points="278,88 248,122 255,130 285,95" fill="#a3e635"/>
+                        
+                        <!-- Panel Samping Sporty -->
+                        <path id="svg-side-l" d="M95,125 L112,145 L112,285 L95,305 Z" fill="#a3e635" opacity="0.85"/>
+                        <path id="svg-side-r" d="M225,125 L208,145 L208,285 L225,305 Z" fill="#a3e635" opacity="0.85"/>
+                        
+                        <!-- Detail Khusus Jaket (Ritsleting & Rib Bawah, default tersembunyi) -->
+                        <line id="svg-zipper" x1="160" y1="44" x2="160" y2="305" stroke="#0f172a" stroke-width="3" style="display:none;"/>
+                        <rect id="svg-hem" x="95" y="291" width="130" height="14" fill="#a3e635" style="display:none;"/>
+
+                        <!-- Emblem Dada / Punggung -->
+                        <circle cx="132" cy="105" r="11" fill="#ffffff" opacity="0.9"/>
+                        <circle cx="188" cy="105" r="11" fill="#a3e635" opacity="0.9"/>
+                        
+                        <!-- Teks Tim / Kontingen -->
+                        <text id="svg-team-text" x="160" y="165" text-anchor="middle" fill="#facc15" font-family="Impact, sans-serif" font-size="26" letter-spacing="2">JABAR 5</text>
+                        <text id="svg-sub-text" x="160" y="186" text-anchor="middle" fill="#e2e8f0" font-family="sans-serif" font-size="10" letter-spacing="3">KONTINGEN KEJUARAAN</text>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Kontrol Customizer -->
+            <div class="studio-controls">
+                <div class="control-box">
+                    <label>1. Pilih Jenis Apparel</label>
+                    <div class="pill-group" id="studio-type-group">
+                        <button type="button" class="pill active" data-shape="short" data-garment="Jersey Kejuaraan">Jersey</button>
+                        <button type="button" class="pill" data-shape="short" data-garment="Kaos Pendek">Kaos Pendek</button>
+                        <button type="button" class="pill" data-shape="long" data-garment="Kaos Lengan Panjang">Lengan Panjang</button>
+                        <button type="button" class="pill" data-shape="jacket" data-garment="Jaket Kontingen">Jaket</button>
+                    </div>
+                </div>
+
+                <div class="control-box">
+                    <label for="studio-team-input">2. Nama Kontingen / Tim (Punggung)</label>
+                    <input type="text" id="studio-team-input" maxlength="16" value="JABAR 5" placeholder="Ketik nama tim...">
+                </div>
+
+                <div class="control-box">
+                    <label for="studio-sub-input">3. Keterangan Event / Perguruan</label>
+                    <input type="text" id="studio-sub-input" maxlength="26" value="KONTINGEN KEJUARAAN" placeholder="Contoh: KEJURDA KARATE 2026">
+                </div>
+
+                <div class="color-row">
+                    <div class="control-box">
+                        <label>4. Warna Dasar Kain</label>
+                        <div class="swatches" id="body-swatches">
+                            <button type="button" class="swatch active" style="background:#162447" data-color="#162447" title="Navy"></button>
+                            <button type="button" class="swatch" style="background:#111827" data-color="#111827" title="Hitam"></button>
+                            <button type="button" class="swatch" style="background:#1d4ed8" data-color="#1d4ed8" title="Royal Blue"></button>
+                            <button type="button" class="swatch" style="background:#991b1b" data-color="#991b1b" title="Merah Marun"></button>
+                            <button type="button" class="swatch" style="background:#f8fafc" data-color="#f8fafc" title="Putih"></button>
+                        </div>
+                    </div>
+
+                    <div class="control-box">
+                        <label>5. Warna Aksen & List</label>
+                        <div class="swatches" id="accent-swatches">
+                            <button type="button" class="swatch active" style="background:#a3e635" data-color="#a3e635" title="Lime"></button>
+                            <button type="button" class="swatch" style="background:#38bdf8" data-color="#38bdf8" title="Sky Blue"></button>
+                            <button type="button" class="swatch" style="background:#facc15" data-color="#facc15" title="Emas"></button>
+                            <button type="button" class="swatch" style="background:#f43f5e" data-color="#f43f5e" title="Merah"></button>
+                            <button type="button" class="swatch" style="background:#ffffff" data-color="#ffffff" title="Putih"></button>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="button" id="send-studio-btn" class="btn-lime full-width">
+                    + Masukkan Konsep Simulasi Ini ke Daftar Jasa (Rp 90.000)
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Katalog Desain -->
+    <section id="katalog" class="catalog-section">
+        <div class="section-header">
+            <span class="sub-tag">PORTFOLIO & PAKET</span>
+            <h2>Katalog Jasa Desain Kejuaraan</h2>
+            <p>Klik tombol <strong>Ganti Tampilan</strong> di tiap kartu untuk melihat foto desain 1 & 2, atau klik kartu untuk mengisi brief.</p>
+        </div>
+
+        <div class="catalog-toolbar">
+            <div class="type-filter-bar">
+                <button class="type-btn active" data-type="all">Semua Paket</button>
+                <button class="type-btn" data-type="baju">Baju / Jersey</button>
+                <button class="type-btn" data-type="kaos">Kaos Tim</button>
+                <button class="type-btn" data-type="jaket">Jaket Kontingen</button>
+            </div>
+            <input type="text" id="search-input" placeholder="Cari paket desain...">
+        </div>
+
+        <div id="product-grid" class="product-grid"></div>
+    </section>
+
+    <!-- Alur Pengerjaan -->
+    <section id="alur" class="workflow-section">
+        <div class="section-header">
+            <span class="sub-tag">PROSES CEPAT</span>
+            <h2>Alur Pengerjaan Desain</h2>
+        </div>
+        <div class="workflow-grid">
+            <div class="wf-card">
+                <span class="wf-num">01</span>
+                <h3>Kirim Brief & Logo</h3>
+                <p>Tentukan jenis seragam (jersey/kaos/jaket), warna dominan tim, serta kirim file logo daerah atau perguruan.</p>
+            </div>
+            <div class="wf-card">
+                <span class="wf-num">02</span>
+                <h3>Preview Mockup 2 Sisi</h3>
+                <p>Draft tampilan depan dan belakang dikirim dalam 24-48 jam lengkap dengan sesi revisi sebelum masuk konveksi.</p>
+            </div>
+            <div class="wf-card">
+                <span class="wf-num">03</span>
+                <h3>File Siap Produksi</h3>
+                <p>Terima paket file resolusi tinggi (PNG transparan 300 DPI + file vektor/master) siap cetak sublimasi atau sablon.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 <strong>ZEEAS DESIGN</strong> — Championship Apparel & Jersey Design Studio.</p>
+    </footer>
+
+    <!-- Modal Detail & Brief -->
+    <div id="product-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="modal-body">
+                <div class="modal-gallery">
+                    <img id="modal-img" src="" alt="Preview Desain">
+                    <div class="modal-thumbs" id="modal-thumbs"></div>
+                </div>
+                <div class="modal-details">
+                    <span id="modal-meta" class="category"></span>
+                    <h2 id="modal-title"></h2>
+                    <p id="modal-desc"></p>
+                    <p class="specs"><strong>Output File:</strong> <span id="modal-output"></span></p>
+
+                    <div class="option-group">
+                        <label for="side-select">Cakupan Desain:</label>
+                        <select id="side-select">
+                            <option value="Depan + Belakang">Depan + Belakang (Standar)</option>
+                            <option value="Full Print (Depan, Belakang + Lengan)">Full Print + Lengan (+Rp 20.000)</option>
+                        </select>
+                    </div>
+
+                    <div class="option-group">
+                        <label for="speed-select">Kecepatan Pengerjaan:</label>
+                        <select id="speed-select">
+                            <option value="Reguler (2-3 Hari)">Reguler 2-3 Hari (Normal)</option>
+                            <option value="Express 24 Jam">Express Kejar Tayang 24 Jam (+Rp 25.000)</option>
+                        </select>
+                    </div>
+
+                    <div class="option-row">
+                        <div class="option-group">
+                            <label for="event-input">Nama Kontingen / Tim:</label>
+                            <input type="text" id="event-input" placeholder="Contoh: JABAR 5">
+                        </div>
+                        <div class="option-group">
+                            <label for="deadline-input">Tanggal Kejuaraan:</label>
+                            <input type="date" id="deadline-input">
+                        </div>
+                    </div>
+
+                    <div class="option-group">
+                        <label for="notes-input">Catatan Logo / Warna:</label>
+                        <input type="text" id="notes-input" placeholder="Contoh: Navy + Lime, logo dada kiri-kanan">
+                    </div>
+
+                    <div class="modal-price" id="modal-price"></div>
+                    <button id="modal-add-cart" class="btn-lime full-width">+ Masukkan ke Daftar Brief</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sidebar Daftar Jasa -->
+    <div id="cart-sidebar" class="cart-sidebar">
+        <div class="cart-header">
+            <h3>Daftar Brief Pesanan</h3>
+            <button id="close-cart" class="close-cart">&times;</button>
+        </div>
+        <div id="cart-items" class="cart-items"></div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Estimasi Total:</span>
+                <span id="cart-total-price">Rp 0</span>
+            </div>
+            <button id="checkout-btn" class="btn-lime full-width">Kirim Brief ke WhatsApp</button>
+        </div>
+    </div>
+    <div id="overlay" class="overlay"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
